@@ -1,0 +1,186 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Тестовое задание",
+        "version": "0.0.1"
+    },
+    "schemes": [
+        "http"
+    ],
+    "consumes": [
+        "application/json"
+    ],
+    "produces": [
+        "application/json"
+    ],
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "Authorization",
+            "description": "Статический Api key"
+        }
+    },
+    "paths": {
+        "/api/v1/company": {
+            "get": {
+                "summary": "Получение всех организаций",
+                "operationId": "CompanyList",
+                "parameters": [
+                    {
+                        "name": "f.name",
+                        "in": "query",
+                        "required": false,
+                        "type": "string",
+                        "format": "string",
+                        "description": "Фильтр по названию организации"
+                    },
+                    {
+                        "name": "f.build",
+                        "in": "query",
+                        "required": false,
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Фильтр по конкретному зданию"
+                    },
+                    {
+                        "name": "f.metier",
+                        "in": "query",
+                        "required": false,
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Фильтр по роду деятельности"
+                    },
+                    {
+                        "name": "f.place",
+                        "in": "query",
+                        "required": false,
+                        "type": "string",
+                        "format": "string",
+                        "description": "Фильтр по расположению"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "schema": {
+                            "type": "object",
+                            "$ref": "#/definitions/companyList"
+                        }
+                    }
+                },
+                "tags": [
+                    "Company"
+                ],
+                "security": [{"ApiKeyAuth": []}]
+            }
+        },
+        "/api/v1/company/{id}": {
+            "get": {
+                "summary": "Получение организации по id",
+                "operationId": "Company",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Уникальный идентификатор в формате UUID4"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "schema": {
+                            "$ref": "#/definitions/company"
+                        }
+                    }
+                },
+                "tags": [
+                    "Company"
+                ],
+                "security": [{"ApiKeyAuth": []}]
+            }
+        }
+    },
+    "definitions": {
+        "companyList": {
+            "type": "array",
+            "items": {
+                "$ref": "#/definitions/company"
+            }
+        },
+        "company": {
+            "type": "object",
+            "required": ["id", "name", "phones"],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "bcb32691-451c-4822-bdd6-68479f1ac8a9",
+                    "description": "Уникальный идентификатор в формате UUID4"
+                },
+                "name": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "ООО \"Рога и Копыта\"",
+                    "description": "Название организации"
+                },
+                "phones": {
+                    "type": "array",
+                    "description": "Список телефонов",
+                    "items": {
+                        "type": "string",
+                        "example": "+79008007060"
+                    }
+                },
+                "build": {
+                    "type": "object",
+                    "$ref": "#/definitions/build"
+                },
+                "metiers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/metier"
+                    }
+                }
+            }
+        },
+        "build": {
+            "type": "object",
+            "required": ["id", "address"],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "bcb32691-451c-4822-bdd6-68479f1ac8a9",
+                    "description": "Уникальный идентификатор в формате UUID4"
+                },
+                "address": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "улица Ленина, дом 1/2, офис 2 (1 этаж)",
+                    "description": "Полный адрес здания в форматек строки"
+                }
+            }
+        },
+        "metier": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "bcb32691-451c-4822-bdd6-68479f1ac8a9",
+                    "description": "Уникальный идентификатор в формате UUID4"
+                },
+                "name": {
+                    "type": "string",
+                    "format": "string",
+                    "example": "Еда",
+                    "description": "Название рода деятельности"
+                }
+            }
+        }
+    }
+}
